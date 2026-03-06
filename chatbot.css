@@ -1,0 +1,39 @@
+const chatBox = document.getElementById("chat-box");
+const userInput = document.getElementById("user-input");
+
+const responses = {
+    "courses": "We offer B.Com, BBA, and BCA programs.",
+    "fees": "Annual fees: B.Com ₹50,000, BBA ₹55,000, BCA ₹60,000.",
+    "admission": "You can apply online/offline. Required: 10+2 marksheet, ID, photos.",
+    "library": "Our library has books, journals, e-resources, and study areas.",
+    "labs": "Computer labs with latest software and high-speed internet are available.",
+    "hostel": "Separate hostels for boys and girls with meals and security.",
+    "sports": "Basketball, cricket, volleyball, indoor games, and yoga available.",
+    "contact": "Phone: +91 9538341716, Email: svvn.degreecollege@gmail.com",
+    "location": "Attibele Industrial Area, Neraluru, Bengaluru",
+    "default": "Sorry, I didn't understand. You can ask about courses, fees, admission, library, labs, hostel, sports, or contact."
+};
+
+function sendMessage() {
+    const userText = userInput.value.toLowerCase();
+    let reply = responses["default"];
+    for (let key in responses) {
+        if (userText.includes(key)) {
+            reply = responses[key];
+            break;
+        }
+    }
+
+    const userDiv = document.createElement("div");
+    userDiv.classList.add("user-message");
+    userDiv.innerText = "You: " + userInput.value;
+    chatBox.appendChild(userDiv);
+
+    const botDiv = document.createElement("div");
+    botDiv.classList.add("bot-message");
+    botDiv.innerText = "Bot: " + reply;
+    chatBox.appendChild(botDiv);
+
+    userInput.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
